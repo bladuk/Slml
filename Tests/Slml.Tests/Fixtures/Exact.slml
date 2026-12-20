@@ -1,0 +1,4 @@
+<Canvas>
+    <Component Name="Label" Source="manifest:SlmlTests/Fixtures/Shared/Label.slml" />
+    <Label Id="label" />
+</Canvas>

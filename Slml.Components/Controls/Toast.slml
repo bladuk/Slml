@@ -1,0 +1,11 @@
+<Component>
+    <Stylesheet Source="Theme.slss" />
+    <Component Name="Alert" Source="Alert.slml" />
+    <Prop Name="Title" Type="string" Optional="true" />
+    <Prop Name="Message" Type="string" Optional="true" />
+    <Prop Name="Tone" Type="AlertTone" Default="Info" />
+
+    <Element Class="toast">
+        <Alert Title="{Props.Title}" Message="{Props.Message}" Tone="{Props.Tone}" />
+    </Element>
+</Component>

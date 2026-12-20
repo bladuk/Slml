@@ -1,0 +1,5 @@
+<Component>
+    <Stylesheet Source="labels.slss" />
+    <Prop Name="Value" Type="string" Default="component" />
+    <Text Class="label" Content="{Props.Value}" />
+</Component>

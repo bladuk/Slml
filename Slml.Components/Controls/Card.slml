@@ -1,0 +1,9 @@
+<Component>
+    <Stylesheet Source="Theme.slss" />
+    <Prop Name="Title" Type="string" Optional="true" />
+
+    <Element Class="card">
+        <Text Class="heading" Content="{Props.Title}" sl-if="Props.Title != null &amp;&amp; Props.Title != ''" />
+        <Slot />
+    </Element>
+</Component>

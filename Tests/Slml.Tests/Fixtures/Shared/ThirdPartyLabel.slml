@@ -1,0 +1,5 @@
+<Component>
+    <Stylesheet Source="labels.slss" />
+    <Prop Name="Label" Type="AlertTone" />
+    <Text Class="label" Content="{Props.Label}" />
+</Component>

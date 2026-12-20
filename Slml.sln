@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Slml.Core", "Slml.Core\Slml.Core.csproj", "{CA1A4130-DC37-4BCA-A0F4-F2DDA1B3037F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Slml.DisplayKit", "Slml.DisplayKit\Slml.DisplayKit.csproj", "{D8EFA0A2-6C9F-4392-8DA5-2B8EF293880C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Slml.Components", "Slml.Components\Slml.Components.csproj", "{0F45EB12-3420-45EC-AFA7-074BA1D8B897}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CA1A4130-DC37-4BCA-A0F4-F2DDA1B3037F}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
+		{CA1A4130-DC37-4BCA-A0F4-F2DDA1B3037F}.Debug|Any CPU.Build.0 = Debug|AnyCPU
+		{CA1A4130-DC37-4BCA-A0F4-F2DDA1B3037F}.Release|Any CPU.ActiveCfg = Release|AnyCPU
+		{CA1A4130-DC37-4BCA-A0F4-F2DDA1B3037F}.Release|Any CPU.Build.0 = Release|AnyCPU
+		{D8EFA0A2-6C9F-4392-8DA5-2B8EF293880C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8EFA0A2-6C9F-4392-8DA5-2B8EF293880C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8EFA0A2-6C9F-4392-8DA5-2B8EF293880C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8EFA0A2-6C9F-4392-8DA5-2B8EF293880C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0F45EB12-3420-45EC-AFA7-074BA1D8B897}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F45EB12-3420-45EC-AFA7-074BA1D8B897}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F45EB12-3420-45EC-AFA7-074BA1D8B897}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F45EB12-3420-45EC-AFA7-074BA1D8B897}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

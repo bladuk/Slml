@@ -1,0 +1,9 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="SLSS" extensions="slss" fieldName="INSTANCE"
+                  implementationClass="io.github.bladuk.slml.SlssFileType"/>
+        <completion.contributor language="CSS" id="slss" order="first, before css, before cssDumbCompletion"
+                                implementationClass="io.github.bladuk.slml.SlssCompletionContributor"/>
+        <lang.inspectionSuppressor language="CSS" implementationClass="io.github.bladuk.slml.SlssInspectionSuppressor"/>
+    </extensions>
+</idea-plugin>

@@ -1,0 +1,42 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+    <PropertyGroup>
+        <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+        <ProjectGuid>{0F45EB12-3420-45EC-AFA7-074BA1D8B897}</ProjectGuid>
+        <OutputType>Library</OutputType>
+        <AssemblyName>Slml.Components</AssemblyName>
+        <RootNamespace>Slml.Components</RootNamespace>
+        <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+        <LangVersion>14</LangVersion>
+        <Nullable>enable</Nullable>
+        <OutputPath>bin\$(Configuration)\</OutputPath>
+        <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+    </PropertyGroup>
+    <ItemGroup>
+        <Reference Include="System" />
+        <Reference Include="System.Core" />
+        <ProjectReference Include="..\Slml.Core\Slml.Core.csproj">
+            <Name>Slml.Core</Name>
+            <Project>{CA1A4130-DC37-4BCA-A0F4-F2DDA1B3037F}</Project>
+        </ProjectReference>
+        <Compile Include="AlertTone.cs" />
+        <Compile Include="ProgressBarValue.cs" />
+        <Compile Include="ProgressLabelMode.cs" />
+        <Compile Include="ProgressLabelPlacement.cs" />
+        <Compile Include="Properties\AssemblyInfo.cs" />
+        <Compile Include="StandardComponents.cs" />
+        <Compile Include="ToastPosition.cs" />
+    </ItemGroup>
+    <ItemGroup>
+        <EmbeddedResource Include="Controls\Alert.slml" LogicalName="Controls/Alert.slml" />
+        <EmbeddedResource Include="Controls\Badge.slml" LogicalName="Controls/Badge.slml" />
+        <EmbeddedResource Include="Controls\Card.slml" LogicalName="Controls/Card.slml" />
+        <EmbeddedResource Include="Controls\ProgressBar.slml" LogicalName="Controls/ProgressBar.slml" />
+        <EmbeddedResource Include="Controls\ProgressBarLabel.slml" LogicalName="Controls/ProgressBarLabel.slml" />
+        <EmbeddedResource Include="Controls\Separator.slml" LogicalName="Controls/Separator.slml" />
+        <EmbeddedResource Include="Controls\Toast.slml" LogicalName="Controls/Toast.slml" />
+        <EmbeddedResource Include="Controls\ToastHost.slml" LogicalName="Controls/ToastHost.slml" />
+        <EmbeddedResource Include="Controls\Theme.slss" LogicalName="Controls/Theme.slss" />
+    </ItemGroup>
+    <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

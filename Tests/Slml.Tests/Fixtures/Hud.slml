@@ -1,0 +1,5 @@
+<Canvas>
+    <Stylesheet Source="declared.slss" />
+    <Component Name="Label" Source="Shared/Label.slml" />
+    <Label Id="label" Class="label-root" />
+</Canvas>

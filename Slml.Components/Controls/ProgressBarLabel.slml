@@ -1,0 +1,10 @@
+<Component>
+    <Stylesheet Source="Theme.slss" />
+    <Prop Name="Progress" Type="ProgressBarValue" />
+    <Prop Name="Label" Type="ProgressLabelMode" />
+
+    <Element Class="progress-label">
+        <Text Id="Percentage" Content="{Props.Progress.PercentageText}" sl-if="Props.Label == 'Percentage'" />
+        <Text Id="Range" Content="{Props.Progress.RangeText}" sl-if="Props.Label == 'Range'" />
+    </Element>
+</Component>

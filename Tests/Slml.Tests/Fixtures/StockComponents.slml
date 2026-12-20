@@ -1,0 +1,21 @@
+<Canvas Id="Canvas">
+    <Component Name="Card" Source="assembly:Slml.Components:Controls/Card.slml" />
+    <Component Name="ProgressBar" Source="assembly:Slml.Components:Controls/ProgressBar.slml" />
+    <Component Name="Alert" Source="assembly:Slml.Components:Controls/Alert.slml" />
+    <Component Name="Separator" Source="assembly:Slml.Components:Controls/Separator.slml" />
+    <Component Name="Badge" Source="assembly:Slml.Components:Controls/Badge.slml" />
+
+    <Card Id="Mission" Title="Objective" Size.Width="280px">
+        <Badge Id="Status" Text="In progress" />
+        <ProgressBar Id="Unlabeled" Progress="{Global.Number}" />
+        <ProgressBar Id="UnlabeledAbove" Progress="{Global.Number}" LabelPlacement="Above" />
+        <ProgressBar Id="PercentCentered" Progress="{Global.Number}" Label="Percentage" />
+        <ProgressBar Id="PercentAbove" Progress="{Global.Number}" Label="Percentage" LabelPlacement="Above" />
+        <ProgressBar Id="RangeCentered" Progress="{Global.Number}" Label="Range" />
+        <ProgressBar Id="RangeAbove" Progress="{Global.Number}" Label="Range" LabelPlacement="Above" />
+        <Separator Id="Divider" />
+        <Alert Id="Warning" Title="Time limit" Message="Check the timer" Tone="Warning">
+            <Text Id="Hint" Content="Hurry" />
+        </Alert>
+    </Card>
+</Canvas>

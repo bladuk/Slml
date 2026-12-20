@@ -1,0 +1,6 @@
+<Canvas Class="toast-layer" SortOrder="100" sl-if="Global.Visible"
+        Align.AlignItems="{Global.Alignment}" Align.JustifyContent="{Global.Justification}">
+    <Stylesheet Source="Theme.slss" />
+    <Component Name="Toast" Source="Toast.slml" />
+    <Toast Title="{Global.Title}" Message="{Global.Message}" Tone="{Global.Tone}" />
+</Canvas>

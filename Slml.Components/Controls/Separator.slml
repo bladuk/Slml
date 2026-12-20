@@ -1,0 +1,4 @@
+<Component>
+    <Stylesheet Source="Theme.slss" />
+    <Element Class="separator" />
+</Component>

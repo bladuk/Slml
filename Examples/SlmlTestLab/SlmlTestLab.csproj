@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net48</TargetFramework>
+        <LangVersion>14</LangVersion>
+        <Nullable>enable</Nullable>
+        <RootNamespace>Slml.Examples.TestLab</RootNamespace>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\Slml.DisplayKit\Slml.DisplayKit.csproj" />
+        <PackageReference Include="Northwood.LabAPI" Version="[2.0.0-beta.2]" ExcludeAssets="runtime" />
+        <Reference Include="Northwood.SCPSL" HintPath="$(ScpSlReferences)\Northwood.SCPSL.dll" Private="false" />
+        <Reference Include="CommandSystem.Core" HintPath="$(ScpSlReferences)\CommandSystem.Core.dll" Private="false" />
+        <Reference Include="Mirror" HintPath="$(ScpSlReferences)\Mirror.dll" Private="false" />
+        <Reference Include="UnityEngine.CoreModule" HintPath="$(ScpSlReferences)\UnityEngine.CoreModule.dll" Private="false" />
+        <EmbeddedResource Include="Views\*">
+            <LogicalName>SlmlTestLab/Views/%(Filename)%(Extension)</LogicalName>
+        </EmbeddedResource>
+    </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+<idea-plugin>
+    <id>io.github.bladuk.slml</id>
+    <name>SLML</name>
+    <version>0.1.1</version>
+    <vendor>bladuk</vendor>
+    <description>Syntax highlighting and context-aware completion for SLML markup and SLSS stylesheets.</description>
+    <idea-version since-build="262" until-build="263.*"/>
+    <depends>com.intellij.modules.rider</depends>
+    <depends>com.intellij.modules.xml</depends>
+    <depends optional="true" config-file="slss.xml">com.intellij.css</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="SLML" extensions="slml" fieldName="INSTANCE"
+                  implementationClass="io.github.bladuk.slml.SlmlFileType"/>
+        <annotator language="XML" implementationClass="io.github.bladuk.slml.SlmlBindingAnnotator"/>
+        <highlightErrorFilter implementation="io.github.bladuk.slml.SlmlAttributeErrorFilter"/>
+        <completion.contributor language="XML" id="slml" order="first, before xml"
+                                implementationClass="io.github.bladuk.slml.SlmlCompletionContributor"/>
+        <typedHandler implementation="io.github.bladuk.slml.SlmlTypedHandler"/>
+    </extensions>
+</idea-plugin>

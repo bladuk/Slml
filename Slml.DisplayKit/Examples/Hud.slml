@@ -1,0 +1,7 @@
+<Canvas DefaultVisibility="Visible" SortOrder="10" Align.AlignItems="Center">
+    <Element Size.Width="45%" Background.Color="#152233E6" Spacing.PaddingLeft="16px">
+        <Text Content="{Binding Global.RoundTitle}" Text.Font="RobotoBold" Text.FontSize="24px" />
+        <Text Id="PlayerName" Content="{{player.DisplayName}}" />
+        <Text Content="{Binding Local.PersonalScore}" />
+    </Element>
+</Canvas>

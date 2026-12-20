@@ -1,0 +1,62 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+    <PropertyGroup>
+        <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+        <OutputType>Exe</OutputType>
+        <AssemblyName>Slml.Tests</AssemblyName>
+        <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+        <LangVersion>14</LangVersion>
+        <Nullable>enable</Nullable>
+        <OutputPath>bin\$(Configuration)\</OutputPath>
+    </PropertyGroup>
+    <ItemGroup>
+        <Reference Include="System" />
+        <Reference Include="System.Core" />
+        <Reference Include="System.Xml" />
+        <ProjectReference Include="..\..\Slml.Core\Slml.Core.csproj">
+            <Name>Slml.Core</Name>
+        </ProjectReference>
+        <ProjectReference Include="..\..\Slml.Components\Slml.Components.csproj">
+            <Name>Slml.Components</Name>
+        </ProjectReference>
+        <Compile Include="Program.cs" />
+        <Compile Include="ComponentTests.cs" />
+        <Compile Include="StockComponentTests.cs" />
+        <Compile Include="LoopTests.cs" />
+        <Compile Include="TransitionTests.cs" />
+        <Compile Include="ToastTests.cs" />
+        <Compile Include="TestCollection.cs" />
+        <Compile Include="TestModel.cs" />
+        <Compile Include="Fakes\*.cs" />
+        <Compile Include="ThirdPartyAliases.cs" />
+        <!-- Exercise production view ownership and subscription code against a simulated host. -->
+        <Compile Include="..\..\Slml.DisplayKit\Binding\DisplayKitBindingTarget.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Rendering\StructuralRenderState.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\ReferenceComparer.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Rendering\DisplayKitRenderer.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Rendering\CanvasStyleUpdates.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Rendering\ElementTransitions.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Rendering\Models\*.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Rendering\TransitionEasing.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Rendering\ElementFactory.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Runtime\SlmlView.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Runtime\SlmlViewInstance.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Runtime\ViewInstanceManager.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Runtime\ToastManager.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Runtime\Models\*.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\Resources\TemplateResourceResolver.cs" />
+        <Compile Include="..\..\Slml.DisplayKit\SlmlTemplate.cs" />
+    </ItemGroup>
+    <ItemGroup>
+        <EmbeddedResource Include="Fixtures\Hud.slml" LogicalName="SlmlTests/Fixtures/Hud.slml" />
+        <EmbeddedResource Include="Fixtures\StockComponents.slml" LogicalName="SlmlTests/Fixtures/StockComponents.slml" />
+        <EmbeddedResource Include="Fixtures\ThirdPartyHud.slml" LogicalName="SlmlTests/Fixtures/ThirdPartyHud.slml" />
+        <EmbeddedResource Include="Fixtures\declared.slss" LogicalName="SlmlTests/Fixtures/declared.slss" />
+        <EmbeddedResource Include="Fixtures\Exact.slml" LogicalName="SlmlTests.Exact.slml" />
+        <EmbeddedResource Include="Fixtures\Shared\Label.slml" LogicalName="SlmlTests/Fixtures/Shared/Label.slml" />
+        <EmbeddedResource Include="Fixtures\Shared\labels.slss" LogicalName="SlmlTests/Fixtures/Shared/labels.slss" />
+        <EmbeddedResource Include="Fixtures\Shared\ThirdPartyLabel.slml" LogicalName="SlmlTests/Fixtures/Shared/ThirdPartyLabel.slml" />
+        <None Include="Fixtures\**\*.*" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+    <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

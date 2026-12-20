@@ -1,0 +1,5 @@
+<Component>
+    <Stylesheet Source="Theme.slss" />
+    <Prop Name="Text" Type="string" />
+    <Text Class="badge" Content="{Props.Text}" />
+</Component>

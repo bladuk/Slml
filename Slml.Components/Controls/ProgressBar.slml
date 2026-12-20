@@ -1,0 +1,17 @@
+<Component>
+    <Stylesheet Source="Theme.slss" />
+    <Component Name="ProgressBarLabel" Source="ProgressBarLabel.slml" />
+    <Prop Name="Progress" Type="ProgressBarValue" />
+    <Prop Name="Label" Type="ProgressLabelMode" Default="None" />
+    <Prop Name="LabelPlacement" Type="ProgressLabelPlacement" Default="Center" />
+
+    <Element Class="progress" sl-if="Props.Progress != null">
+        <ProgressBarLabel Id="AboveLabel" Class="progress-above" Progress="{Props.Progress}" Label="{Props.Label}"
+                          sl-if="Props.Label != 'None' &amp;&amp; Props.LabelPlacement == 'Above'" />
+        <Element Id="Track" Class="progress-track">
+            <Element Id="Fill" Class="progress-fill" Size.Width="{Props.Progress.FillWidth}" />
+            <ProgressBarLabel Id="CenteredLabel" Class="progress-overlay" Progress="{Props.Progress}" Label="{Props.Label}"
+                              sl-if="Props.Label != 'None' &amp;&amp; Props.LabelPlacement == 'Center'" />
+        </Element>
+    </Element>
+</Component>

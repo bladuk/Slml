@@ -1,0 +1,15 @@
+<Component>
+    <Stylesheet Source="Theme.slss" />
+    <Prop Name="Title" Type="string" Default="Default title" />
+    <Prop Name="Number" Type="int" />
+    <Prop Name="Rows" Type="DemoRows" Optional="true" />
+    <Element Class="group">
+        <Text Id="Title" Class="heading" Content="{Props.Title} · {Props.Number:D2}" />
+        <Text Id="Row" Class="row" sl-for="(row, rowIndex) in Props.Rows"
+              sl-if="row != null &amp;&amp; row.Visible &amp;&amp; rowIndex &lt; 20"
+              Content="{rowIndex:D2}  {row.Name} | score={row.Score:F1}" />
+        <Slot>
+            <Text Id="FallbackText" Class="muted">Fallback slot content</Text>
+        </Slot>
+    </Element>
+</Component>

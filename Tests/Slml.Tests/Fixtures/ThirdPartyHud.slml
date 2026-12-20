@@ -1,0 +1,9 @@
+<Canvas>
+    <Component Name="LocalLabel" Source="Shared/ThirdPartyLabel.slml" />
+    <Component Name="ExplicitLabel" Source="assembly:Slml.Tests:SlmlTests/Fixtures/Shared/ThirdPartyLabel.slml" />
+    <Component Name="Alert" Source="assembly:Slml.Components:Controls/Alert.slml" />
+
+    <LocalLabel Id="local" Label="local" />
+    <ExplicitLabel Id="explicit" Label="explicit" />
+    <Alert Id="stock" Tone="Warning" Message="Uses the stock enum" />
+</Canvas>

@@ -1,0 +1,13 @@
+<Canvas Id="GlobalCanvas" DefaultVisibility="Visible" SortOrder="20" Class="global-canvas"
+        sl-if="{Global.Visible}" Transition.Enter="700ms ease-out" Transition.Exit="900ms ease-in">
+    <Stylesheet Source="manifest:SlmlTestLab/Views/Theme.slss" />
+    <Component Name="Alert" Source="assembly:Slml.Components:Controls/Alert.slml" />
+
+    <Element Class="global-panel">
+        <Text Class="heading">SLML TEST LAB · GLOBAL</Text>
+        <Text Id="GlobalCounter" Content="Shared counter: {Global.Counter:D2}" />
+        <Alert Id="GlobalNotice" Title="Shared notice" Message="Visible to everyone in the server." Tone="Warning"
+               sl-if="{Binding Global.ShowNotice}" Transition.Enter="400ms ease-out" Transition.Exit="800ms ease-in" />
+        <Text Class="muted"><![CDATA[Literal body {Global.Counter} & <xml>]]></Text>
+    </Element>
+</Canvas>

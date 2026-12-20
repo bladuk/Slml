@@ -1,0 +1,43 @@
+<Canvas Id="PersonalCanvas" DefaultVisibility="Visible" SortOrder="30"
+        Class="personal-canvas" sl-if="{{local.Visible}}" Transition.Enter="700ms ease-out" Transition.Exit="900ms ease-in">
+    <Stylesheet Source="Theme.slss" />
+    <Component Name="Card" Source="assembly:Stock:Controls/Card.slml" />
+    <Component Name="Badge" Source="assembly:Slml.Components:Controls/Badge.slml" />
+    <Component Name="Separator" Source="assembly:Slml.Components:Controls/Separator.slml" />
+    <Component Name="ProgressBar" Source="assembly:Slml.Components:Controls/ProgressBar.slml" />
+    <Component Name="Toast" Source="assembly:Slml.Components:Controls/Toast.slml" />
+    <Component Name="RowGroup" Source="./RowGroup.slml" />
+
+    <!-- The right border comes from Override.slss. The left border comes from this invocation. -->
+    <Card Id="Panel" Class="panel compact" Title="SLML TEST LAB · PERSONAL"
+          Border.LeftColor="#63ECFF" Spacing.PaddingLeft="14px">
+        <Text Id="Identity" Class="heading" Content="{{player.DisplayName}} · shared counter {Global.Counter:D2}" />
+        <Text Id="Counter" Content="Local counter {Local.Counter:D3} · score {Local.Score:F1} · optional: [{Local.Note}]" />
+        <Text Id="Before">Before the branch · literal &amp; text</Text>
+        <Badge Id="Complete" Text="Stage 2 · complete" sl-if="Local.Stage >= 2 &amp;&amp; !false" />
+        <Badge Id="Working" Text="Stage 1 · working" sl-if-else="{Binding Local.Stage == 1 || false}" />
+        <Badge Id="Waiting" Text="Stage 0 · waiting" sl-else="" />
+        <Text Id="After" Content="{}After the branch · {literal braces}" />
+        <Text Id="Alive" Content="Player role: alive" sl-if="{Player.IsAlive}" />
+        <Text Content="Player role: spectator" sl-else="" />
+        <Text Id="LayoutProbe" Content="Layout-only probe" Display.Display="{Local.Layout}" />
+        <Text Id="GetterProbe" Content="{Local.ThrowingText}" sl-if="Local.ProbeGetter" />
+
+        <Separator />
+        <Text Class="heading">Width, color and progress</Text>
+        <Element Class="track">
+            <Element Id="Swatch" Class="swatch" Size.Width="{Binding Local.Width}" Background.Color="{Local.Color}" />
+        </Element>
+        <ProgressBar Id="PlainProgress" Progress="{Local.Progress}" />
+        <ProgressBar Id="PercentageProgress" Progress="{Local.Progress}" Label="Percentage" />
+        <ProgressBar Id="RangeProgress" Progress="{Local.Progress}" Label="Range" LabelPlacement="Above" />
+
+        <Separator />
+        <RowGroup Id="Fallback" Number="{Local.ProbeNumber}" Class="group-override" />
+        <RowGroup Id="Group" sl-for="(group, groupIndex) in Local.Groups" Title="{group.Name}" Number="{groupIndex}" Rows="{group.Rows}">
+            <Text Id="GroupEnd" Class="muted" Content="End of {group.Name}" />
+        </RowGroup>
+        <Toast Id="InlineToast" sl-if="Local.ShowNotice" Title="Inline toast" Message="Owned by the personal HUD."
+               Tone="Success" Transition.Enter="400ms ease-out" Transition.Exit="800ms ease-in" />
+    </Card>
+</Canvas>

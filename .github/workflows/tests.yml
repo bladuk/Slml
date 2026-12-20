@@ -1,0 +1,38 @@
+name: SLML Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-2022
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET 10
+        id: dotnet
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+          dotnet-quality: ga
+
+      - name: Select .NET 10 SDK
+        env:
+          DOTNET_SDK_VERSION: ${{ steps.dotnet.outputs.dotnet-version }}
+        run: dotnet new globaljson --sdk-version $env:DOTNET_SDK_VERSION --roll-forward disable
+
+      - name: Build test harness
+        run: dotnet msbuild Tests/Slml.Tests/Slml.Tests.csproj -m:1 -p:Configuration=Release -p:UseSharedCompilation=false
+
+      - name: Run tests
+        run: ./Tests/Slml.Tests/bin/Release/Slml.Tests.exe

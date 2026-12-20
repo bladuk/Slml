@@ -1,0 +1,82 @@
+/* The personal and global canvases can be viewed together. */
+.personal-canvas {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 32px;
+}
+
+.global-canvas {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-top: 40px;
+    padding-right: 32px;
+}
+
+.panel {
+    width: 410px;
+    max-width: 90%;
+    padding: 18px;
+    background: #101C30F2;
+    border-width: 2px;
+    border-color: #69839D;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    white-space: normal;
+}
+
+.compact {
+    padding: 8px;
+    border-right-color: #FF738C;
+}
+
+.global-panel {
+    width: 310px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #14263BF2;
+    color: white;
+    font-size: 15px;
+}
+
+.heading {
+    font-family: roboto-bold;
+    font-size: 17px;
+    color: #E5F4FF;
+}
+
+.muted {
+    color: silver;
+    font-style: italic;
+}
+
+.track {
+    height: 12px;
+    background: #314759;
+    overflow: hidden;
+}
+
+.swatch {
+    height: 12px;
+    transition: width 1800ms ease-in-out, background-color 1.8s linear;
+}
+
+.group {
+    margin-top: 3px;
+    padding: 3px;
+    background: #22394E;
+    font-size: 14px;
+    color: #C4DBEB;
+}
+
+.group-override {
+    background: #34426B;
+}
+
+.row {
+    font-family: roboto-mono-regular;
+    transition-enter: 250ms ease-out;
+    transition-exit: 700ms ease-in;
+}
